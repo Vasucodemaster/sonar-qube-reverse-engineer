@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: revq-platform
+
+  # ---- Persistence ----
+  # Defaults to a local H2 file DB so the project runs with zero external
+  # services. Point at Postgres (see docker-compose.yml) for a more
+  # "industrial" multi-user deployment by overriding these three properties.
+  datasource:
+    url: ${REVQ_DB_URL:jdbc:h2:file:./data/revq;AUTO_SERVER=TRUE}
+    driver-class-name: ${REVQ_DB_DRIVER:org.h2.Driver}
+    username: ${REVQ_DB_USER:sa}
+    password: ${REVQ_DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: ${REVQ_SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# ---- RevQ platform settings ----
+revq:
+  workspace-dir: ${REVQ_WORKSPACE_DIR:${java.io.tmpdir}/revq-workspace}
+  demo-repo-url: ${REVQ_DEMO_REPO_URL:https://github.com/SonarSource/sonarqube.git}
+  max-files-to-parse: ${REVQ_MAX_FILES:5000}
+
+  sonarqube:
+    server-url: ${REVQ_SONAR_URL:http://localhost:9000}
+    token: ${REVQ_SONAR_TOKEN:}
+    scanner-command: ${REVQ_SONAR_SCANNER_CMD:sonar-scanner}
+    analysis-timeout-seconds: ${REVQ_SONAR_TIMEOUT:900}
+    poll-interval-seconds: 5
+
+logging:
+  level:
+    com.revq.platform: INFO

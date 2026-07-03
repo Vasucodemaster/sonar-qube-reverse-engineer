@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RevQ — Reverse Engineering &amp; Quality Analysis Platform</title>
+  <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <div class="sheet">
+
+    <header class="title-block">
+      <h1>REV<span>Q</span> / analysis sheet</h1>
+      <p class="tagline">
+        Clones a target repository, statically reconstructs its class &amp; package
+        architecture, then runs a real SonarQube scan for bugs, vulnerabilities,
+        code smells and technical debt — recorded on one continuously updated sheet.
+      </p>
+      <div class="meta">
+        DWG NO: <b>REVQ-001</b><br>
+        SCALE: <b>1 : CODEBASE</b><br>
+        DEFAULT TARGET: <b>SonarSource/sonarqube</b>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="corner-tl"></div><div class="corner-br"></div>
+      <p class="panel-label">01 — new analysis run</p>
+      <form id="analysisForm">
+        <div class="field-row">
+          <div class="field" style="flex: 2 1 380px;">
+            <label for="repoUrl">Repository URL</label>
+            <input type="text" id="repoUrl" name="repoUrl" th:value="${demoRepoUrl}" required>
+          </div>
+          <div class="field" style="flex: 0 1 140px;">
+            <label for="branch">Branch</label>
+            <input type="text" id="branch" name="branch" value="master">
+          </div>
+          <div class="field" style="flex: 0 1 auto;">
+            <button type="submit" class="btn" id="runBtn">Run analysis</button>
+          </div>
+        </div>
+      </form>
+      <div class="status-strip" id="statusStrip" style="margin-top:14px; display:none;">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">—</span>
+      </div>
+    </section>
+
+    <section class="panel" id="resultsPanel" style="display:none;">
+      <div class="corner-tl"></div><div class="corner-br"></div>
+      <p class="panel-label">02 — quality metrics (sonarqube)</p>
+      <div class="gauge-grid" id="qualityGauges"></div>
+    </section>
+
+    <section class="panel" id="architecturePanel" style="display:none;">
+      <div class="corner-tl"></div><div class="corner-br"></div>
+      <p class="panel-label">03 — reverse-engineered structure</p>
+      <div class="gauge-grid" id="structureGauges" style="margin-bottom: 20px;"></div>
+
+      <p class="panel-label">classes per package</p>
+      <div class="pkg-bars" id="pkgBars" style="margin-bottom: 20px;"></div>
+
+      <p class="panel-label">package dependency graph</p>
+      <div id="architectureGraph"></div>
+    </section>
+
+    <section class="panel">
+      <div class="corner-tl"></div><div class="corner-br"></div>
+      <p class="panel-label">04 — run history</p>
+      <div id="historyContainer">
+        <p class="empty-state">No runs yet — history will appear here once an analysis completes.</p>
+      </div>
+    </section>
+
+    <p class="footnote">REVQ PLATFORM — INDUSTRIAL REVERSE ENGINEERING &amp; QUALITY ANALYSIS — BUILT ON SPRING BOOT + JAVAPARSER + SONARQUBE</p>
+  </div>
+
+  <script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>
